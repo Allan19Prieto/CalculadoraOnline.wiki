@@ -16,24 +16,52 @@ Para el funcionamiento de la calculadora, primero el cliente envía la expresió
 ***
 
 **Diagrama de Clases**
-
+![](https://github.com/Allan19Prieto/CalculadoraOnline/blob/master/Imagenes%20documentacion/eadc8481-abf6-42f3-8aeb-be8c91031818.JPG)
 
 ***
 
 **Descripción de las estructuras de datos desarrolladas**
 
+
+* Pila
+
 Se utiliza Pila, porque es una lista ordenada que almacenada datos y es de tipo LIFO. Para pasar de infijo a postfijo con pila primero se inicia la pila vacía, después se verifica si es un operador o un numero, si es un numero entonces lo manda directamente a la salida y si es un operador, se compara la prioridad con el ultimo operador ingresado (Si no hay un operador anterior a ese entonces se apila en la pila). Luego, si recibe un operando entonces lo sigue agregando a la salida, ya que los operandos siempre van directos a la salida, pero si recibe un operador, verifica cual tiene mayor jerarquía con el operador ingresado anteriormente(Por el momento hay 2 operadores). Al tener 3 operador en la pila, se comparan los operadores para ver cual tiene mayor jerarquía, se desapila y se manda al de mayor jerarquía a la salida, luego se compara los 2 operadores restantes y el de mayor jerarquía igualmente se desapila y se manda a la salida(Si tienen la misma jerarquía entonces se desapila el primer operador), el ultimo operador con menor jerarquía se mantiene en la pila(Si tienen la misma jerarquía entonces. Si ya no hay mas elementos que ingresar y solo queda un operador entonces se manda a la salida. 
 
-Arbol de expresión Binaria
+* Árbol de expresión Binaria
 
-
-
+Para la evaluación se decide usar árboles de expresión binarias porque primero el hijo izquierdo(operando), después el hijo derecho(operando) y por ultimo la raíz(operador), esto permitiendo que se pueda evaluar el árbol de manera correcta y siguiendo las jerarquías. Además el árbol es más eficiente a la hora de evaluar una expresión comparándolo con una lista. Para la creación del árbol, primero se convierte la expresión a notación postfija, luego va creando el árbol de izquierda a derecha y de abajo hacia arriba. Esto para tener el orden de las jerarquías y a la hora de evaluarlas también se evalúa de de izquierda a derecha y de abajo hacia arriba, dejando como ultimo el operador(Raíz Padre) con mas jerarquía o el operador que conecta toda la expresión.
 
 ***
 
 **Descripción detallada de los algoritmos desarrollados**
 
+* Depurar
 
+Este algoritmo funciona para eliminar, remplazar los espacios en blanco y agregar los paréntesis a la notación infija.
+
+* Infijo a Postfijo
+
+Este algoritmo funciona para ordenar los operadores en la pila y los operandos en la salida, es el que lleva el control del ordenamiento de valores para convertir la expresión a postfijo.
+
+* isOperator
+
+Verifica si es un operador o no, devuelve True si es operador
+
+* inOrder 
+
+Devuelve la expresión en notación infija
+
+* ConstructTree
+
+Algoritmo que crea el árbol, primero se crean los nodos hoja(Operandos) y luego se crea la raíz(Operador)
+
+*toInt 
+
+Verifica si la expresión tiene algún negativo, y si lo tiene, entonces evalúa el numero en positivo y luego agregando el signo al final
+
+*evalTree
+
+Evalúa el árbol de izquierda a derecha y de abajo hacia arriba
 ***
 
 
