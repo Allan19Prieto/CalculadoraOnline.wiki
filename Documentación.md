@@ -7,6 +7,11 @@
 
 **Descripción del Problema**
 
+Para el presente proyecto, se desarrolla una calculadora en una página web, con una conexión TCP (Servidor - Cliente) , en donde varios usuarios pueden ingresar expresiones matemática utilizando los siguientes operadores: + - * / %, ademas pueden ingresar paréntesis para la jerarquía de operaciones. El usuario podrá ver el resultado y también una tabla en donde aparecen todas las expresiones consultadas con su respectiva fecha. 
+
+Se utiliza el modulo de Java Enterprise para construir el proyecto mediante Maven. En la parte del Servidor-Cliente y la pagina web se decide usar WebSockets y se intentó utilizar glassfish pero no funcionaba con varios SDK entonces preferimos utilizar la versión Tomcat 8.5.72. Al crear y editar la interfaz gráfica de la pagina web se implementan los lenguajes de JavaScript y HTML5.
+
+Para el funcionamiento de la calculadora, primero el cliente envía la expresión al servidor, luego el servidor toma la expresión infija y la convierte en postfija(Notación Polaca Inversa). Se utiliza este tipo de notación, ya que nos facilita al ser una estructura LIFO(Last In First Out) y además es necesaria para la construcción del árbol de expresión binaria. Al convertir la expresión a notación postfija, el servidor crea el árbol de expresión binaria para poder evaluarlo y dar el resultado. Además se agregan la fecha de consulta, la expresión y el resultado en un archivo .csv.
 
 ***
 
@@ -16,6 +21,12 @@
 ***
 
 **Descripción de las estructuras de datos desarrolladas**
+
+Se utiliza Pila, porque es una lista ordenada que almacenada datos y es de tipo LIFO. Para pasar de infijo a postfijo con pila primero se inicia la pila vacía, después se verifica si es un operador o un numero, si es un numero entonces lo manda directamente a la salida y si es un operador, se compara la prioridad con el ultimo operador ingresado (Si no hay un operador anterior a ese entonces se apila en la pila). Luego, si recibe un operando entonces lo sigue agregando a la salida, ya que los operandos siempre van directos a la salida, pero si recibe un operador, verifica cual tiene mayor jerarquía con el operador ingresado anteriormente(Por el momento hay 2 operadores). Al tener 3 operador en la pila, se comparan los operadores para ver cual tiene mayor jerarquía, se desapila y se manda al de mayor jerarquía a la salida, luego se compara los 2 operadores restantes y el de mayor jerarquía igualmente se desapila y se manda a la salida(Si tienen la misma jerarquía entonces se desapila el primer operador), el ultimo operador con menor jerarquía se mantiene en la pila(Si tienen la misma jerarquía entonces. Si ya no hay mas elementos que ingresar y solo queda un operador entonces se manda a la salida. 
+
+Arbol de expresión Binaria
+
+
 
 
 ***
