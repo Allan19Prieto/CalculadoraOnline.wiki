@@ -68,6 +68,11 @@ Evalúa el árbol de izquierda a derecha y de abajo hacia arriba
 **Problemas encontrados en forma de bugs de
 github**
 
+Tuvimos varios errores al intentar hacer commit en el proyecto, ya que no hacíamos git add cuando creábamos una clase y eso causaba que hubieran conflictos al hacer un pull request. Para solucionar esos errores, eliminamos el Head, los html <> y los errores que venían == para quedarnos con los cambios actuales.
+
+Al instalar glassfish tuvimos problemas, ya que no funcionaba con el SDK 16 y al instalar el SDK8 tampoco nos funcionó, luego al descargar e instalar Tomcat nos dió este error: “Error running 'Tomcat 8.5.72': com.sun.appserv.server.util.Version”  y fue porque el compañero Allan Chen tiene el sistema operativo de Mac y el Tomcat se instala desde la terminal, al crear la carpeta de Tomcat se le asignó el nombre de "Tomcat" y entonces no podía leer la versión, así que se cambió el nombre a "apache-tomcat-9.0.38" para que pudiera leer la versión.
+
+Para la construcción del árbol, tuvimos problemas al leer la expresión ya que solo funcionaba para unidades y no leía decimales, así que se implementaron arrays para solucionar ese problema
 
 
 ***
